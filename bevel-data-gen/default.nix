@@ -1,6 +1,6 @@
 { mkDerivation, base, bevel-data, genvalidity, genvalidity-path
-, genvalidity-sydtest, genvalidity-sydtest-aeson, genvalidity-text
-, lib, sydtest, sydtest-discover
+, genvalidity-sydtest, genvalidity-text, lib, sydtest
+, sydtest-discover
 }:
 mkDerivation {
   pname = "bevel-data-gen";
@@ -10,8 +10,7 @@ mkDerivation {
     base bevel-data genvalidity genvalidity-path genvalidity-text
   ];
   testHaskellDepends = [
-    base bevel-data genvalidity-sydtest genvalidity-sydtest-aeson
-    sydtest
+    base bevel-data genvalidity-sydtest sydtest
   ];
   testToolDepends = [ sydtest-discover ];
   homepage = "https://github.com/NorfairKing/bevel#readme";

@@ -40,7 +40,7 @@ spec = do
               void $ runSqlPool (completeCliMigrations True) pool
               runSqlPool
                 ( do
-                    insert_ (makeUnsyncedClientCommand command)
+                    insert_ (makeClientCommand Nothing command)
                     M.size . Appendful.syncRequestAdded
                       <$> clientMakeCommandSyncRequest at
                 )

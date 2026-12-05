@@ -3,10 +3,15 @@ type-class-roots = false
 roots = [
   # General
   ".main$",
-  "^Main.spec$",
   "^Paths_.*",
 ]
 root-instances = [
+  # Tests and generators use these, and weeder sees neither the test suites
+  # nor the -gen packages.
+  {class = '(^|\.)Show$'},
+  {class = '(^|\.)Eq$'},
+  {class = '(^|\.)Generic$'},
+  {class = '(^|\.)Validity$'},
   {class = 'ToBackendKey', module = "^Bevel.API.Server.Data.DB$"},
   {instance = 'AtLeastOneUniqueKey .*', module = "Bevel.API.Server.Data.DB"},
   {instance = 'OnlyOneUniqueKey .*', module = "Bevel.API.Server.Data.DB"},

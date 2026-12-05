@@ -27,7 +27,6 @@ tests:
     - -with-rtsopts=-N
     dependencies:
     - genvalidity-sydtest
-    - genvalidity-sydtest-aeson
     - sydtest
     - bevel-data
     - bevel-data-gen

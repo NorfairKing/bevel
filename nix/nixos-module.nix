@@ -31,10 +31,9 @@ in
               description = "Whether to open the specified ports in the firewall";
             };
             config = mkOption {
+              description = "Typed settings passed by config file";
               default = { };
-              type = types.submodule {
-                options = pkgs.callPackage ../bevel-api-server-gen/options.nix { };
-              };
+              type = import ../bevel-api-server-gen/options.nix { inherit lib; };
             };
             extraConfig = mkOption {
               description = "The contents of the config file, as an attribute set. This will be translated to Yaml and put in the right place along with the rest of the options defined in this submodule.";
@@ -48,7 +47,7 @@ in
     let
       working-dir = "/www/bevel/${envname}/";
       api-server-config = with cfg.api-server; mergeListRecursively [
-        (builtins.removeAttrs cfg.api-server.config [ "override" "overrideDerivation" ])
+        cfg.api-server.config
         cfg.api-server.extraConfig
       ];
       api-server-config-file = (pkgs.formats.yaml { }).generate "bevel-api-server-config.yaml" api-server-config;

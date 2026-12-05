@@ -1,11 +1,9 @@
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE DerivingVia #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Bevel.Data.Command where
 
 import Autodocodec
-import Data.Aeson (FromJSON, ToJSON)
 import Data.Int
 import Data.Text (Text)
 import Data.Validity
@@ -23,8 +21,7 @@ data Command = Command
     commandHost :: !Text,
     commandExit :: !(Maybe Int8)
   }
-  deriving stock (Show, Eq, Generic)
-  deriving (FromJSON, ToJSON) via (Autodocodec Command)
+  deriving (Show, Eq, Generic)
 
 instance Validity Command
 

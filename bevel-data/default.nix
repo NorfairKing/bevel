@@ -1,4 +1,4 @@
-{ mkDerivation, aeson, autodocodec, autoexporter, base, lib, text
+{ mkDerivation, autodocodec, autoexporter, base, lib, text
 , validity, validity-path, validity-text
 }:
 mkDerivation {
@@ -6,7 +6,7 @@ mkDerivation {
   version = "0.0.0.0";
   src = ./.;
   libraryHaskellDepends = [
-    aeson autodocodec base text validity validity-path validity-text
+    autodocodec base text validity validity-path validity-text
   ];
   libraryToolDepends = [ autoexporter ];
   homepage = "https://github.com/NorfairKing/bevel#readme";

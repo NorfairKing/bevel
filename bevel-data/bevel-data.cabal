@@ -28,8 +28,7 @@ library
   build-tool-depends:
       autoexporter:autoexporter
   build-depends:
-      aeson
-    , autodocodec
+      autodocodec
     , base >=4.7 && <5
     , text
     , validity

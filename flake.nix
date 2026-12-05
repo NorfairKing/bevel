@@ -5,13 +5,23 @@
     extra-trusted-public-keys = "bevel.cachix.org-1:LaYFysrJKkFZDRCWRsa95GC21eijfHh+IevNeZTqL00=";
   };
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
-    home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
+    home-manager.url = "github:nix-community/home-manager?ref=release-26.11";
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
     weeder-nix.url = "github:NorfairKing/weeder-nix";
     weeder-nix.flake = false;
     opt-env-conf.url = "github:NorfairKing/opt-env-conf";
     opt-env-conf.flake = false;
+    autodocodec.url = "github:NorfairKing/autodocodec";
+    autodocodec.flake = false;
+    safe-coloured-text.url = "github:NorfairKing/safe-coloured-text";
+    safe-coloured-text.flake = false;
+    validity.url = "github:NorfairKing/validity";
+    validity.flake = false;
+    fast-myers-diff.url = "github:NorfairKing/fast-myers-diff";
+    fast-myers-diff.flake = false;
+    sydtest.url = "github:NorfairKing/sydtest";
+    sydtest.flake = false;
     prometheus-wai.url = "github:NorfairKing/prometheus-wai";
     prometheus-wai.flake = false;
     prometheus-ghc-stats.url = "github:NorfairKing/prometheus-ghc-stats";
@@ -33,6 +43,11 @@
     , pre-commit-hooks
     , weeder-nix
     , opt-env-conf
+    , autodocodec
+    , safe-coloured-text
+    , validity
+    , fast-myers-diff
+    , sydtest
     , prometheus-wai
     , prometheus-ghc-stats
     , looper
@@ -48,6 +63,11 @@
         overlays = [
           self.overlays.${system}
           (import (opt-env-conf + "/nix/overlay.nix"))
+          (import (autodocodec + "/nix/overlay.nix"))
+          (import (safe-coloured-text + "/nix/overlay.nix"))
+          (import (validity + "/nix/overlay.nix"))
+          (import (fast-myers-diff + "/nix/overlay.nix"))
+          (import (sydtest + "/nix/overlay.nix"))
           (import (looper + "/nix/overlay.nix"))
           (import (appendful + "/nix/overlay.nix"))
           (import (prometheus-wai + "/nix/overlay.nix"))
@@ -108,7 +128,8 @@
         };
         weeder-check = pkgs.weeder-nix.makeWeederCheck {
           weederToml = ./weeder.toml;
-          packages = builtins.attrNames pkgs.haskellPackages.bevelPackages;
+          # The -gen packages only serve the tests, which weeder does not see.
+          packages = builtins.filter (name: !(pkgs.lib.hasSuffix "-gen" name)) (builtins.attrNames pkgs.haskellPackages.bevelPackages);
         };
         pre-commit = pre-commit-hooks.lib.${system}.run {
           src = ./.;
@@ -117,9 +138,15 @@
             hpack.enable = true;
             ormolu.enable = true;
             nixpkgs-fmt.enable = true;
-            nixpkgs-fmt.excludes = [ ".*/default.nix" ];
+            nixpkgs-fmt.excludes = [
+              ".*/default.nix"
+              ".*/options.nix"
+            ];
             deadnix.enable = true;
-            deadnix.excludes = [ ".*/default.nix" ];
+            deadnix.excludes = [
+              ".*/default.nix"
+              ".*/options.nix"
+            ];
             cabal2nix.enable = true;
           };
         };

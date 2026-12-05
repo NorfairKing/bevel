@@ -11,4 +11,4 @@ spec = do
   describe "Instructions" $ do
     settingsLintSpec @Instructions
     goldenSettingsReferenceDocumentationSpec @Instructions "test_resources/documentation.txt" "bevel"
-    goldenSettingsNixOptionsSpec @Instructions "options.nix"
+    goldenSettingsNixOptionTypeSpec @Instructions "options.nix"

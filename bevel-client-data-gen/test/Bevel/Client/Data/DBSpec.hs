@@ -13,7 +13,7 @@ spec :: Spec
 spec = do
   sqliteMigrationSucceedsSpec "test_resources/migration.sql" automaticClientMigrations
   jsonSpec @ClientCommandId
-  describe "makeUnsyncedClientCommand" $
+  describe "makeClientCommand" $
     it "roundtrips with clientMakeCommand" $
-      forAllValid $ \command ->
-        clientMakeCommand (makeUnsyncedClientCommand command) `shouldBe` command
+      forAllValid $ \(mServerId, command) ->
+        clientMakeCommand (makeClientCommand mServerId command) `shouldBe` command

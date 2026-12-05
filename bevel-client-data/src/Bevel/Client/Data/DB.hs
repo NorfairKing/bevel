@@ -68,9 +68,6 @@ clientMakeCommand ClientCommand {..} = Command {..}
 makeSyncedClientCommand :: ServerCommandId -> Command -> ClientCommand
 makeSyncedClientCommand sid = makeClientCommand (Just sid)
 
-makeUnsyncedClientCommand :: Command -> ClientCommand
-makeUnsyncedClientCommand = makeClientCommand Nothing
-
 makeClientCommand :: Maybe ServerCommandId -> Command -> ClientCommand
 makeClientCommand clientCommandServerId Command {..} = ClientCommand {..}
   where

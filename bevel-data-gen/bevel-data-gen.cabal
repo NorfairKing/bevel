@@ -49,6 +49,5 @@ test-suite bevel-data-test
     , bevel-data
     , bevel-data-gen
     , genvalidity-sydtest
-    , genvalidity-sydtest-aeson
     , sydtest
   default-language: Haskell2010
