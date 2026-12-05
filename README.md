@@ -66,13 +66,13 @@ $(bevel repeat) # Or use the C-r binding
    source /path/to/bevel/bevel-harness/harness.zsh
    ```
 
-3. Make sure you have Haskell's [stack](https://docs.haskellstack.org/en/stable/README/).
+3. Make sure you have Haskell's [cabal](https://www.haskell.org/cabal/).
 
    
 4. Install the `bevel` CLI.
 
    ``` shell
-   stack install bevel-cli
+   cabal install bevel-cli
    ```
 
 5. Install the bindings.
@@ -90,10 +90,10 @@ $(bevel repeat) # Or use the C-r binding
    source /path/to/bevel/bevel-harness/bindings.zsh
    ```
 
-6. Optional: Install the server: `stack install bevel-api-server`.
+6. Optional: Install the server.
 
    ``` shell
-   stack install bevel-api-server
+   cabal install bevel-api-server
    ```
 
 ### With Nix

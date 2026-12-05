@@ -1,2 +1,18 @@
-packages: */*.cabal
+packages:
+  bevel-api
+  bevel-api-gen
+  bevel-api-server
+  bevel-api-server-data
+  bevel-api-server-data-gen
+  bevel-api-server-gen
+  bevel-cli
+  bevel-client
+  bevel-client-data
+  bevel-client-data-gen
+  bevel-data
+  bevel-data-gen
+
+program-options
+  ghc-options: -Wall -Wincomplete-uni-patterns -Wincomplete-record-updates -Wpartial-fields -Widentities -Wredundant-constraints -Wcpp-undef
+
 test-show-details: direct
