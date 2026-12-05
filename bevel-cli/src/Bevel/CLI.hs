@@ -22,17 +22,17 @@ import UnliftIO
 bevelCLI :: IO ()
 bevelCLI = do
   Instructions dispatch Settings {..} <- getInstructions
-  mCenv <- forM settingBaseUrl $ \burl -> do
+  mCenv <- forM settingsBaseUrl $ \burl -> do
     man <- HTTP.newManager HTTP.tlsManagerSettings
     pure $ mkClientEnv man burl
-  ensureDir $ parent settingDbFile
+  ensureDir $ parent settingsDbFile
   let withPool :: SharedExclusive -> (ConnectionPool -> LoggingT IO ()) -> IO ()
       withPool lockType func =
         -- Block until locking succeeds
-        withFileLock (concat [fromAbsFile settingDbFile, ".lock"]) lockType $ \_ ->
+        withFileLock (concat [fromAbsFile settingsDbFile, ".lock"]) lockType $ \_ ->
           runStderrLoggingT $
-            filterLogger (\_ ll -> ll >= settingLogLevel) $
-              withSqlitePool (T.pack (fromAbsFile settingDbFile)) 1 func
+            filterLogger (\_ ll -> ll >= settingsLogLevel) $
+              withSqlitePool (T.pack (fromAbsFile settingsDbFile)) 1 func
   let migrateDb :: ConnectionPool -> LoggingT IO ()
       migrateDb = void . runSqlPool (completeCliMigrations False)
   let runC mPassword lockType func =
@@ -41,9 +41,9 @@ bevelCLI = do
           let env =
                 Env
                   { envClientEnv = mCenv,
-                    envUsername = settingUsername,
+                    envUsername = settingsUsername,
                     envPassword = mPassword,
-                    envMaxOptions = settingMaxOptions,
+                    envMaxOptions = settingsMaxOptions,
                     envConnectionPool = pool
                   }
           runReaderT func env

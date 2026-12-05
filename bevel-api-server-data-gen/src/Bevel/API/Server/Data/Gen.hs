@@ -9,6 +9,4 @@ import Data.GenValidity
 import Data.GenValidity.Persist ()
 import Data.GenValidity.Text ()
 
-instance GenValid Username where
-  genValid = genValidStructurally
-  shrinkValid = shrinkValidStructurally
+instance GenValid Username

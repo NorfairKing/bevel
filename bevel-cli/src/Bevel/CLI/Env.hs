@@ -70,13 +70,13 @@ withLogin cenv func = do
   loginFormUsername <- getEnvUsername
   loginFormPassword <- getEnvPassword
   let lf = LoginForm {..}
-  Headers NoContent (HCons sessionHeader HNil) <- runClientOrDie cenv $ postLogin bevelClient lf
+  Headers NoContent (HCons sessionHeader HNil) <- runClientOrDie cenv $ bevelRoutesPostLogin bevelClient lf
   case sessionHeader of
     MissingHeader -> liftIO $ die "The server responded but the response was missing the right session header."
     UndecodableHeader _ -> liftIO $ die "The server responded but the response had an undecodable session header."
     Header setCookieText -> do
       let cookies = parseSetCookie . TE.encodeUtf8 <$> T.lines setCookieText
-          jwtCookie = find ((== "JWT-Cookie") . setCookieName) cookies
+      let jwtCookie = find ((== "JWT-Cookie") . setCookieName) cookies
       case jwtCookie of
         Nothing -> liftIO $ die "No JWT-Cookie was found in the Set-Cookie session header."
         Just setCookie -> func $ Token $ setCookieValue setCookie

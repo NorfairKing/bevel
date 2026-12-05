@@ -23,7 +23,7 @@ spec = serverSpec $
   describe "PostDownload" $ do
     it "does not crash" $
       \cenv -> forAllValid $ \req -> withAnyNewUser cenv $ \token -> do
-        _ <- testClientOrErr cenv $ postDownload bevelClient token req
+        _ <- testClientOrErr cenv $ bevelRoutesPostDownload bevelClient token req
         pure ()
 
     it "sends no more than the batch size of commands at a time, and sends every command exactly once" $
@@ -34,7 +34,7 @@ spec = serverSpec $
          in forAll genCommands $ \commands -> withAnyNewUser cenv $ \token -> do
               _ <-
                 testClientOrErr cenv $
-                  postSync bevelClient token $
+                  bevelRoutesPostSync bevelClient token $
                     SyncRequest
                       { syncRequestCommandSyncRequest =
                           Appendful.SyncRequest
@@ -46,7 +46,7 @@ spec = serverSpec $
                   drain downloadRequestMaximumSynced acc = do
                     DownloadResponse {..} <-
                       testClientOrErr cenv $
-                        postDownload bevelClient token DownloadRequest {..}
+                        bevelRoutesPostDownload bevelClient token DownloadRequest {..}
                     M.size downloadResponseCommands `shouldSatisfy` (<= testDownloadBatchSize)
                     case fst <$> M.lookupMax downloadResponseCommands of
                       Nothing -> pure acc
@@ -64,7 +64,7 @@ spec = serverSpec $
          in forAll genCommands $ \commands -> withAnyNewUser cenv $ \token -> do
               _ <-
                 testClientOrErr cenv $
-                  postSync bevelClient token $
+                  bevelRoutesPostSync bevelClient token $
                     SyncRequest
                       { syncRequestCommandSyncRequest =
                           Appendful.SyncRequest
@@ -76,14 +76,14 @@ spec = serverSpec $
                   drain downloadRequestMaximumSynced = do
                     DownloadResponse {..} <-
                       testClientOrErr cenv $
-                        postDownload bevelClient token DownloadRequest {..}
+                        bevelRoutesPostDownload bevelClient token DownloadRequest {..}
                     case fst <$> M.lookupMax downloadResponseCommands of
                       Nothing -> pure downloadRequestMaximumSynced
                       Just greatestInBatch -> drain (Just greatestInBatch)
               cursor <- drain Nothing
               SyncResponse {..} <-
                 testClientOrErr cenv $
-                  postSync bevelClient token $
+                  bevelRoutesPostSync bevelClient token $
                     SyncRequest
                       { syncRequestCommandSyncRequest =
                           Appendful.SyncRequest

@@ -14,9 +14,16 @@ import Test.Syd.Validity.Aeson
 spec :: Spec
 spec = do
   genValidSpec @RegistrationForm
+  jsonSpec @RegistrationForm
   genValidSpec @LoginForm
+  jsonSpec @LoginForm
+  genValidSpec @AuthCookie
+  jsonSpec @AuthCookie
   genValidSpec @DownloadRequest
   jsonSpec @DownloadRequest
   genValidSpec @DownloadResponse
   jsonSpec @DownloadResponse
   genValidSpec @SyncRequest
+  jsonSpec @SyncRequest
+  genValidSpec @SyncResponse
+  jsonSpec @SyncResponse

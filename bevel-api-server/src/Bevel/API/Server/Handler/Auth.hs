@@ -16,7 +16,12 @@ handlePostRegister RegistrationForm {..} = do
     Nothing -> do
       hashDifficulty <- asks envHashDifficulty
       pass <- hashPasswordWithParams hashDifficulty $ mkPassword registrationFormPassword
-      runDB $ insert_ $ User {userName = registrationFormUsername, userPassword = pass}
+      runDB $
+        insert_ $
+          User
+            { userName = registrationFormUsername,
+              userPassword = pass
+            }
       pure NoContent
 
 handlePostLogin :: LoginForm -> H (Headers '[Header "Set-Cookie" Text] NoContent)

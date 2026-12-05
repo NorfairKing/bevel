@@ -26,6 +26,10 @@ import Data.Word
 import Database.Esqueleto.Experimental as E
 import Database.Persist.TH
 
+-- [allow:file:TestJsonSpecPerJsonType] persistent writes ToJSON and
+-- FromJSON for the Key of every table in this module.
+-- The test suite runs jsonSpec on each table's Id synonym, which hopinion
+-- does not resolve to Key.
 share
   [mkPersist sqlSettings, mkMigrate "automaticServerMigrations"]
   [persistLowerCase|

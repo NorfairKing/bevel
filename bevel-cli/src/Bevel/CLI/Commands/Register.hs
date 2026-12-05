@@ -9,5 +9,5 @@ register = withClient $ \cenv -> do
   registrationFormUsername <- getEnvUsername
   registrationFormPassword <- getEnvPassword
   let rf = RegistrationForm {..}
-  NoContent <- runClientOrDie cenv $ postRegister bevelClient rf
+  NoContent <- runClientOrDie cenv $ bevelRoutesPostRegister bevelClient rf
   pure ()

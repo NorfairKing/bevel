@@ -98,7 +98,7 @@ spec = sequential $ do
           dbFile <- resolveFile tdir "bevel-client.sqlite3"
           let testBevel args = do
                 setEnv "BEVEL_SERVER_URL" $ showBaseUrl $ baseUrl cenv
-                setEnv "BEVEL_USERNAME" $ T.unpack $ usernameText $ registrationFormUsername rf
+                setEnv "BEVEL_USERNAME" $ T.unpack $ unUsername $ registrationFormUsername rf
                 setEnv "BEVEL_PASSWORD" $ T.unpack $ registrationFormPassword rf
                 setEnv "BEVEL_DATABASE" $ fromAbsFile dbFile
                 withArgs args bevelCLI

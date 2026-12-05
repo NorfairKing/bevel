@@ -12,10 +12,10 @@ import Servant.API.Generic
 import Servant.Auth
 
 data BevelRoutes route = BevelRoutes
-  { postRegister :: !(route :- PostRegister),
-    postLogin :: !(route :- PostLogin),
-    postDownload :: !(route :- PostDownload),
-    postSync :: !(route :- PostSync)
+  { bevelRoutesPostRegister :: !(route :- PostRegister),
+    bevelRoutesPostLogin :: !(route :- PostLogin),
+    bevelRoutesPostDownload :: !(route :- PostDownload),
+    bevelRoutesPostSync :: !(route :- PostSync)
   }
   deriving (Generic)
 

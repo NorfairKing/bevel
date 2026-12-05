@@ -48,11 +48,11 @@ parseInstructions = do
 
 -- | A product type for the settings that are common across commands
 data Settings = Settings
-  { settingBaseUrl :: !(Maybe BaseUrl),
-    settingUsername :: !(Maybe Username),
-    settingMaxOptions :: !Word8,
-    settingDbFile :: !(Path Abs File),
-    settingLogLevel :: !LogLevel
+  { settingsBaseUrl :: !(Maybe BaseUrl),
+    settingsUsername :: !(Maybe Username),
+    settingsMaxOptions :: !Word8,
+    settingsDbFile :: !(Path Abs File),
+    settingsLogLevel :: !LogLevel
   }
 
 instance HasParser Settings where
@@ -61,7 +61,7 @@ instance HasParser Settings where
 {-# ANN parseSettings ("NOCOVER" :: String) #-}
 parseSettings :: Parser Settings
 parseSettings = do
-  settingBaseUrl <-
+  settingsBaseUrl <-
     optional $
       mapIO parseBaseUrl $
         setting
@@ -70,7 +70,7 @@ parseSettings = do
             name "server-url",
             metavar "URL"
           ]
-  settingUsername <-
+  settingsUsername <-
     optional $
       setting
         [ help "user name",
@@ -78,7 +78,7 @@ parseSettings = do
           name "username",
           metavar "USERNAME"
         ]
-  settingMaxOptions <-
+  settingsMaxOptions <-
     setting
       [ help "maximum number of options to show when selecting",
         reader auto,
@@ -86,7 +86,7 @@ parseSettings = do
         value 15,
         metavar "INT"
       ]
-  settingDbFile <-
+  settingsDbFile <-
     choice
       [ filePathSetting
           [ help "path to the database file",
@@ -94,7 +94,7 @@ parseSettings = do
           ],
         runIO getDefaultClientDatabase
       ]
-  settingLogLevel <-
+  settingsLogLevel <-
     setting
       [ help "minimal severity of log messages",
         reader $ maybeReader $ \case

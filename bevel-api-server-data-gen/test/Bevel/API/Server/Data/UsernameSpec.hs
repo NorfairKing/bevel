@@ -9,6 +9,9 @@ import Bevel.API.Server.Data.Gen ()
 import Bevel.API.Server.Data.Username
 import Test.Syd
 import Test.Syd.Validity
+import Test.Syd.Validity.Aeson
 
 spec :: Spec
-spec = genValidSpec @Username
+spec = do
+  genValidSpec @Username
+  jsonSpec @Username

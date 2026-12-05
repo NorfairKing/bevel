@@ -16,12 +16,12 @@ spec = serverSpec $ do
     it "does not crash" $
       \cenv ->
         forAllValid $ \rf -> do
-          NoContent <- testClientOrErr cenv $ postRegister bevelClient rf
+          NoContent <- testClientOrErr cenv $ bevelRoutesPostRegister bevelClient rf
           pure ()
   describe "PostRegister" $ do
     it "fails before registration" $ \cenv ->
       forAllValid $ \lf -> do
-        errOrRes <- testClient cenv $ postLogin bevelClient lf
+        errOrRes <- testClient cenv $ bevelRoutesPostLogin bevelClient lf
         case errOrRes of
           Left err -> case err of
             FailureResponse _ resp | responseStatusCode resp == HTTP.unauthorized401 -> pure ()
@@ -33,13 +33,31 @@ spec = serverSpec $ do
           forAllValid $ \pw1 ->
             forAll (genValid `suchThat` (/= pw1)) $ \pw2 -> do
               -- Sign up user 1 but not user 2
-              NoContent <- testClientOrErr cenv $ postRegister bevelClient $ RegistrationForm {registrationFormUsername = un1, registrationFormPassword = pw1}
-              errOrRes1 <- testClient cenv $ postLogin bevelClient $ LoginForm {loginFormUsername = un1, loginFormPassword = pw2}
-              errOrRes2 <- testClient cenv $ postLogin bevelClient $ LoginForm {loginFormUsername = un2, loginFormPassword = pw2}
+              NoContent <-
+                testClientOrErr cenv $
+                  bevelRoutesPostRegister bevelClient $
+                    RegistrationForm
+                      { registrationFormUsername = un1,
+                        registrationFormPassword = pw1
+                      }
+              errOrRes1 <-
+                testClient cenv $
+                  bevelRoutesPostLogin bevelClient $
+                    LoginForm
+                      { loginFormUsername = un1,
+                        loginFormPassword = pw2
+                      }
+              errOrRes2 <-
+                testClient cenv $
+                  bevelRoutesPostLogin bevelClient $
+                    LoginForm
+                      { loginFormUsername = un2,
+                        loginFormPassword = pw2
+                      }
               () <$ errOrRes1 `shouldBe` () <$ errOrRes2
     it "succeeds after registration" $ \cenv ->
       forAllValid $ \rf -> do
         _ <- testClientOrErr cenv $ do
-          NoContent <- postRegister bevelClient rf
-          postLogin bevelClient $ registrationFormToLoginForm rf
+          NoContent <- bevelRoutesPostRegister bevelClient rf
+          bevelRoutesPostLogin bevelClient $ registrationFormToLoginForm rf
         pure ()

@@ -31,8 +31,8 @@ bevelAPIServer :: IO ()
 bevelAPIServer = do
   Settings {..} <- getSettings
   runStderrLoggingT $
-    filterLogger (\_ ll -> ll >= settingLogLevel) $
-      withSqlitePool (T.pack (fromAbsFile settingDbFile)) 1 $ \pool -> do
+    filterLogger (\_ ll -> ll >= settingsLogLevel) $
+      withSqlitePool (T.pack (fromAbsFile settingsDbFile)) 1 $ \pool -> do
         runSqlPool (completeServerMigrations False) pool
         jwk <- liftIO $ loadSigningKey settingSigningKeyFile
         let serverEnv =
@@ -63,7 +63,7 @@ bevelAPIServer = do
                 . instrumentWaiMiddleware waiMetrics
                 . loggingMiddleware
         let completedApp = middlewares $ bevelAPIServerApp logFunc serverEnv
-        let sets = Warp.setPort settingPort Warp.defaultSettings
+        let sets = Warp.setPort settingsPort Warp.defaultSettings
         liftIO $ Warp.runSettings sets completedApp
 
 completeServerMigrations :: (MonadUnliftIO m, MonadLogger m) => Bool -> SqlPersistT m ()
@@ -101,10 +101,10 @@ bevelContext Env {..} = envCookieSettings :. envJWTSettings :. EmptyContext
 bevelHandlers :: BevelRoutes (AsServerT H)
 bevelHandlers =
   BevelRoutes
-    { postRegister = handlePostRegister,
-      postLogin = handlePostLogin,
-      postDownload = protected handlePostDownload,
-      postSync = protected handlePostSync
+    { bevelRoutesPostRegister = handlePostRegister,
+      bevelRoutesPostLogin = handlePostLogin,
+      bevelRoutesPostDownload = protected handlePostDownload,
+      bevelRoutesPostSync = protected handlePostSync
     }
 
 protected :: (ThrowAll m) => (authCookie -> m) -> AuthResult authCookie -> m

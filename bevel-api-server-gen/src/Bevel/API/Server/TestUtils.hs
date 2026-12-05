@@ -76,20 +76,20 @@ withAnyNewUser cenv func = forAllValid $ \rf -> ioProperty $ withNewUser cenv rf
 withNewUser :: ClientEnv -> RegistrationForm -> (Token -> IO a) -> IO a
 withNewUser cenv rf func = do
   testClientOrErr cenv $ do
-    NoContent <- postRegister bevelClient rf
+    NoContent <- bevelRoutesPostRegister bevelClient rf
     pure ()
   token <- testLogin cenv $ registrationFormToLoginForm rf
   func token
 
 testLogin :: ClientEnv -> LoginForm -> IO Token
 testLogin cenv lf = do
-  Headers NoContent (Servant.HCons sessionHeader Servant.HNil) <- testClientOrErr cenv $ postLogin bevelClient lf
+  Headers NoContent (Servant.HCons sessionHeader Servant.HNil) <- testClientOrErr cenv $ bevelRoutesPostLogin bevelClient lf
   case sessionHeader of
     MissingHeader -> expectationFailure "The server responded but the response was missing the right session header."
     UndecodableHeader _ -> expectationFailure "The server responded but the response had an undecodable session header."
     Header setCookieText -> do
       let cookies = parseSetCookie . TE.encodeUtf8 <$> T.lines setCookieText
-          jwtCookie = find ((== "JWT-Cookie") . setCookieName) cookies
+      let jwtCookie = find ((== "JWT-Cookie") . setCookieName) cookies
       case jwtCookie of
         Nothing -> expectationFailure "No JWT-Cookie was found in the Set-Cookie session header."
         Just setCookie -> pure $ Token $ setCookieValue setCookie

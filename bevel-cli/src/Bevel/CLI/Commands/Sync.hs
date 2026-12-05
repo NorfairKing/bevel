@@ -36,7 +36,7 @@ download cenv token = go
       downloadRequestMaximumSynced <- runDB clientMaximumSyncedCommandId
       resp <-
         runClientOrDie cenv $
-          postDownload bevelClient token DownloadRequest {..}
+          bevelRoutesPostDownload bevelClient token DownloadRequest {..}
       let commands = downloadResponseCommands resp
       case fst <$> M.lookupMax commands of
         -- An empty batch means we have everything the server has, so the
@@ -123,7 +123,7 @@ appendfulSync cenv token = do
     syncRequestCommandSyncRequest <- clientMakeCommandSyncRequest now
     pure SyncRequest {..}
   logDebugN $ T.unwords ["Request:", TE.decodeUtf8 (LB.toStrict (JSON.encodePretty req))]
-  resp@SyncResponse {..} <- runClientOrDie cenv $ postSync bevelClient token req
+  resp@SyncResponse {..} <- runClientOrDie cenv $ bevelRoutesPostSync bevelClient token req
   logDebugN $ T.unwords ["Response:", TE.decodeUtf8 (LB.toStrict (JSON.encodePretty resp))]
   runDB $
     Appendful.clientMergeSyncResponseQuery

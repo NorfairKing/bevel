@@ -13,5 +13,5 @@ spec = serverSpec $
   describe "PostSync" $
     it "does not crash" $
       \cenv -> forAllValid $ \req -> withAnyNewUser cenv $ \token -> do
-        _ <- testClientOrErr cenv $ postSync bevelClient token req
+        _ <- testClientOrErr cenv $ bevelRoutesPostSync bevelClient token req
         pure ()

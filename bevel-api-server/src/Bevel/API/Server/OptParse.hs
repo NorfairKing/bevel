@@ -18,9 +18,9 @@ getSettings :: IO Settings
 getSettings = runSettingsParser version "bevel API server"
 
 data Settings = Settings
-  { settingPort :: !Int,
-    settingLogLevel :: !LogLevel,
-    settingDbFile :: !(Path Abs File),
+  { settingsPort :: !Int,
+    settingsLogLevel :: !LogLevel,
+    settingsDbFile :: !(Path Abs File),
     settingSigningKeyFile :: !(Path Abs File)
   }
 
@@ -30,7 +30,7 @@ instance HasParser Settings where
 {-# ANN parseSettings ("NOCOVER" :: String) #-}
 parseSettings :: Parser Settings
 parseSettings = subEnv_ "bevel-api-server" $ withLocalYamlConfig $ do
-  settingPort <-
+  settingsPort <-
     setting
       [ help "port to serve requests on",
         reader auto,
@@ -38,7 +38,7 @@ parseSettings = subEnv_ "bevel-api-server" $ withLocalYamlConfig $ do
         metavar "PORT",
         value 8000
       ]
-  settingLogLevel <-
+  settingsLogLevel <-
     setting
       [ help "minimal severity of log messages",
         reader $ maybeReader $ \case
@@ -51,7 +51,7 @@ parseSettings = subEnv_ "bevel-api-server" $ withLocalYamlConfig $ do
         value LevelWarn,
         metavar "LOG_LEVEL"
       ]
-  settingDbFile <-
+  settingsDbFile <-
     filePathSetting
       [ help "database file",
         name "database",

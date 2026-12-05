@@ -29,10 +29,10 @@ import Servant.API.Generic
 import Servant.Auth.Server
 
 data RegistrationForm = RegistrationForm
-  { registrationFormUsername :: Username,
-    registrationFormPassword :: Text
+  { registrationFormUsername :: !Username,
+    registrationFormPassword :: !Text
   }
-  deriving stock (Show, Generic)
+  deriving stock (Show, Eq, Generic)
   deriving (FromJSON, ToJSON) via (Autodocodec RegistrationForm)
 
 instance Validity RegistrationForm where
@@ -52,10 +52,10 @@ instance HasCodec RegistrationForm where
           .= registrationFormPassword
 
 data LoginForm = LoginForm
-  { loginFormUsername :: Username,
-    loginFormPassword :: Text
+  { loginFormUsername :: !Username,
+    loginFormPassword :: !Text
   }
-  deriving stock (Show, Generic)
+  deriving stock (Show, Eq, Generic)
   deriving (FromJSON, ToJSON) via (Autodocodec LoginForm)
 
 instance Validity LoginForm
@@ -70,9 +70,11 @@ instance HasCodec LoginForm where
           .= loginFormPassword
 
 data AuthCookie = AuthCookie
-  { authCookieUsername :: Username
+  { authCookieUsername :: !Username
   }
-  deriving (Generic)
+  deriving stock (Show, Eq, Generic)
+
+instance Validity AuthCookie
 
 instance FromJSON AuthCookie
 
@@ -111,9 +113,9 @@ instance HasCodec DownloadResponse where
         <$> optionalFieldWithOmittedDefault "commands" M.empty "the next batch of commands the client does not have yet" .= downloadResponseCommands
 
 data SyncRequest = SyncRequest
-  { syncRequestCommandSyncRequest :: Appendful.SyncRequest ClientCommandId ServerCommandId Command
+  { syncRequestCommandSyncRequest :: !(Appendful.SyncRequest ClientCommandId ServerCommandId Command)
   }
-  deriving stock (Show, Generic)
+  deriving stock (Show, Eq, Generic)
   deriving (FromJSON, ToJSON) via (Autodocodec SyncRequest)
 
 instance Validity SyncRequest
@@ -124,9 +126,12 @@ instance HasCodec SyncRequest where
       SyncRequest <$> requiredField "command" "commands sync request" .= syncRequestCommandSyncRequest
 
 data SyncResponse = SyncResponse
-  { syncResponseCommandSyncResponse :: Appendful.SyncResponse ClientCommandId ServerCommandId Command
+  { syncResponseCommandSyncResponse :: !(Appendful.SyncResponse ClientCommandId ServerCommandId Command)
   }
+  deriving stock (Show, Eq, Generic)
   deriving (FromJSON, ToJSON) via (Autodocodec SyncResponse)
+
+instance Validity SyncResponse
 
 instance HasCodec SyncResponse where
   codec =

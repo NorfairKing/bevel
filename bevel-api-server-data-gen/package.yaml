@@ -36,5 +36,6 @@ tests:
     - bevel-api-server-data
     - bevel-api-server-data-gen
     - genvalidity-sydtest
+    - genvalidity-sydtest-aeson
     - sydtest
     - sydtest-persistent-sqlite

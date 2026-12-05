@@ -50,6 +50,7 @@ test-suite bevel-client-data-test
     , bevel-client-data
     , bevel-client-data-gen
     , genvalidity-sydtest
+    , genvalidity-sydtest-aeson
     , sydtest
     , sydtest-persistent-sqlite
   default-language: Haskell2010
