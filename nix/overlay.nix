@@ -6,6 +6,7 @@ with final.haskell.lib;
     name = "bevel-release";
     paths = builtins.attrValues final.bevelReleasePackages;
     passthru = final.bevelReleasePackages;
+    meta.license = final.lib.licenses.mit;
   };
 
   bevelReleasePackages =
@@ -85,6 +86,7 @@ with final.haskell.lib;
               final.symlinkJoin {
                 name = "bevel-release";
                 paths = final.lib.attrValues self.bevelPackages;
+                meta.license = final.lib.licenses.mit;
               };
           } // bevelPackages
       );

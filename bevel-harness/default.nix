@@ -1,4 +1,5 @@
-{ stdenv
+{ lib
+, stdenv
 }:
 
 stdenv.mkDerivation {
@@ -11,4 +12,5 @@ stdenv.mkDerivation {
     ln -s $src/bindings.bash $out/share/
     ln -s $src/bindings.zsh $out/share/
   '';
+  meta.license = lib.licenses.mit;
 }

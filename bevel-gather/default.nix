@@ -1,4 +1,5 @@
-{ musl
+{ lib
+, musl
 , pkgsStatic
 , stdenv
 }:
@@ -24,4 +25,5 @@ stdenv.mkDerivation {
     ldd $out/bin/bevel-gather || true
     du -h $out/bin/bevel-gather
   '';
+  meta.license = lib.licenses.mit;
 }

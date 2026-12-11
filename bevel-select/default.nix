@@ -1,4 +1,5 @@
-{ rustPlatform
+{ lib
+, rustPlatform
 }:
 rustPlatform.buildRustPackage {
   pname = "bevel-select";
@@ -9,4 +10,5 @@ rustPlatform.buildRustPackage {
   cargoLock = {
     lockFile = ./Cargo.lock;
   };
+  meta.license = lib.licenses.mit;
 }
