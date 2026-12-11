@@ -10,7 +10,8 @@ homepage:       https://github.com/NorfairKing/bevel-api-cli-login#readme
 bug-reports:    https://github.com/NorfairKing/bevel-api-cli-login/issues
 author:         Tom Sydney Kerckhove
 maintainer:     syd@cs-syd.eu
-license:        AllRightsReserved
+license:        MIT
+license-file:   LICENSE
 build-type:     Simple
 
 source-repository head

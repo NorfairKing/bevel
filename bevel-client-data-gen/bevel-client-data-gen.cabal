@@ -10,7 +10,8 @@ homepage:       https://github.com/NorfairKing/bevel#readme
 bug-reports:    https://github.com/NorfairKing/bevel/issues
 author:         Tom Sydney Kerckhove
 maintainer:     syd@cs-syd.eu
-license:        AllRightsReserved
+license:        MIT
+license-file:   LICENSE
 build-type:     Simple
 extra-source-files:
     test_resources/migration.sql

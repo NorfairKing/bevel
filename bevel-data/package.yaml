@@ -1,7 +1,7 @@
 name: bevel-data
 version: 0.0.0.0
 github: "NorfairKing/bevel"
-license: AllRightsReserved
+license: MIT
 author: "Tom Sydney Kerckhove"
 maintainer: "syd@cs-syd.eu"
 

@@ -14,6 +14,5 @@ mkDerivation {
   ];
   testToolDepends = [ sydtest-discover ];
   homepage = "https://github.com/NorfairKing/bevel#readme";
-  license = lib.licenses.unfree;
-  hydraPlatforms = lib.platforms.none;
+  license = lib.licenses.mit;
 }

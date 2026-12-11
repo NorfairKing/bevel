@@ -1,7 +1,7 @@
 name: bevel-api
 version: 0.0.0.0
 github: "NorfairKing/bevel-api-cli-login"
-license: AllRightsReserved
+license: MIT
 author: "Tom Sydney Kerckhove"
 maintainer: "syd@cs-syd.eu"
 
