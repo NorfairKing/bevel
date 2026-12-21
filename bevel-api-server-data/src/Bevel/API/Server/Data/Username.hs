@@ -1,12 +1,10 @@
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE DerivingVia #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Bevel.API.Server.Data.Username where
 
 import Autodocodec
 import Control.Arrow (left)
-import Data.Aeson
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Validity
@@ -19,7 +17,6 @@ newtype Username = Username
   { unUsername :: Text
   }
   deriving (Show, Eq, Ord, Generic)
-  deriving (FromJSON, ToJSON) via (Autodocodec Username)
 
 instance Validity Username where
   validate u@(Username t) =

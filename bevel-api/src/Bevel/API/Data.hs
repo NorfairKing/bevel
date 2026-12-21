@@ -73,12 +73,18 @@ data AuthCookie = AuthCookie
   { authCookieUsername :: !Username
   }
   deriving stock (Show, Eq, Generic)
+  deriving (FromJSON, ToJSON) via (Autodocodec AuthCookie)
 
 instance Validity AuthCookie
 
-instance FromJSON AuthCookie
-
-instance ToJSON AuthCookie
+-- The key must stay the one that generic aeson produced, so that JWTs issued
+-- before this codec existed still decode.
+instance HasCodec AuthCookie where
+  codec =
+    object "AuthCookie" $
+      AuthCookie
+        <$> requiredField "authCookieUsername" "user name"
+          .= authCookieUsername
 
 instance FromJWT AuthCookie
 

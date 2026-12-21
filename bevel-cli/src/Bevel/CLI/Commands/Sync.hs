@@ -1,6 +1,7 @@
 {-# LANGUAGE NumericUnderscores #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
+{-# LANGUAGE TypeApplications #-}
 
 module Bevel.CLI.Commands.Sync where
 
@@ -54,7 +55,7 @@ download cenv token = go
                 die $
                   unwords
                     [ "The server sent a batch of commands that would not advance the download cursor beyond",
-                      show downloadRequestMaximumSynced,
+                      show @(Maybe ServerCommandId) downloadRequestMaximumSynced,
                       "so downloading cannot make progress."
                     ]
 

@@ -36,6 +36,7 @@ spec = sequential $ do
               concat ["password-file: ", fromAbsFile missingPasswordFile]
             ]
         withArgs ["--config-file", fromAbsFile configFile, "migrate"] bevelCLI
+        -- [allow:HsFileExistenceToctou] Existence of the database is what this test asserts.
         doesFileExist dbFile `shouldReturn` True
 
     it "sets up a database that bevel-gather can write to" $

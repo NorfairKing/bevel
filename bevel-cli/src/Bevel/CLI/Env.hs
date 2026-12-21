@@ -1,6 +1,7 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
+{-# LANGUAGE TypeApplications #-}
 
 module Bevel.CLI.Env where
 
@@ -45,7 +46,7 @@ runClientOrDie :: ClientEnv -> ClientM a -> C a
 runClientOrDie cenv func = do
   errOrRes <- runClient cenv func
   case errOrRes of
-    Left err -> liftIO $ die $ show err
+    Left err -> liftIO $ die $ show @ClientError err
     Right res -> pure res
 
 runClient :: ClientEnv -> ClientM a -> C (Either ClientError a)
